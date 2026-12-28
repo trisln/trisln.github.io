@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection(
+  'projects',
+  ({ data }) => data.published
+);
+
+projects.sort((a, b) => a.data.order - b.data.order);
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mes projets</title>
+  </head>
+
+  <body>
+    <h1>Mes projets</h1>
+
+    {projects.map(project => (
+      <article>
+        <h2>{project.data.title}</h2>
+
+        <p>{project.data.description}</p>
+
+        <p>Catégorie : {project.data.category}</p>
+
+        <p>État : {project.data.status}</p>
+      </article>
+    ))}
+  </body>
+</html>

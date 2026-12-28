@@ -1,0 +1,62 @@
+media:
+  input: site/public/images
+  output: /images
+
+content:
+  - name: projects
+    label: Projets
+    type: collection
+    path: site/src/content/projects
+
+    view:
+      fields: [title, category, status, published]
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+
+      - name: description
+        label: Description
+        type: text
+        required: true
+
+      - name: category
+        label: Catégorie
+        type: string
+        required: true
+
+      - name: date
+        label: Date
+        type: date
+        required: true
+
+      - name: status
+        label: Avancement
+        type: select
+        required: true
+        options:
+          values:
+            - En cours
+            - Terminé
+            - Archivé
+
+      - name: published
+        label: Publié
+        type: boolean
+
+      - name: featured
+        label: Mettre en avant
+        type: boolean
+
+      - name: order
+        label: Ordre d'affichage
+        type: number
+
+      - name: body
+        label: Contenu du projet
+        type: rich-text
